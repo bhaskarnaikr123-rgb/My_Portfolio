@@ -1,0 +1,1216 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Street Eye â€” Photography Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital@1&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --black: #080808;
+            --off: #0f0f0f;
+            --white: #f0ede8;
+            --grey: #1e1e1e;
+            --mid: #555;
+            --dim: #333;
+            --accent: #e8c84a;
+            --red: #c0392b;
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Space Mono', monospace;
+            cursor: crosshair;
+            overflow-x: hidden
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.35
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 3px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent)
+        }
+
+        /* SHUTTER */
+        .shutter {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            z-index: 9998;
+            animation: shutter 1s ease forwards;
+            pointer-events: none
+        }
+
+        @keyframes shutter {
+            0% {
+                left: -100%
+            }
+
+            40% {
+                left: 0
+            }
+
+            60% {
+                left: 0
+            }
+
+            100% {
+                left: 100%
+            }
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 2.5rem;
+            border-bottom: 1px solid rgba(240, 237, 232, 0.07);
+            background: rgba(8, 8, 8, 0.9);
+            backdrop-filter: blur(12px)
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.2em;
+            color: var(--white);
+            text-decoration: none
+        }
+
+        .logo span {
+            color: var(--accent)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--mid);
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: color 0.2s
+        }
+
+        .nav-links a:hover {
+            color: var(--accent)
+        }
+
+        /* HERO */
+        #hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 8rem 3.5rem 5rem;
+            position: relative;
+            z-index: 2
+        }
+
+        .hero-eyebrow {
+            font-size: 0.6rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.3s forwards
+        }
+
+        .hero-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 8vw, 9.5rem);
+            line-height: 0.88;
+            letter-spacing: 0.02em;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.5s forwards
+        }
+
+        .hero-name em {
+            display: block;
+            font-style: normal;
+            color: var(--accent)
+        }
+
+        .hero-sub {
+            margin-top: 1.8rem;
+            font-size: 0.75rem;
+            line-height: 1.9;
+            color: var(--mid);
+            max-width: 360px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.7s forwards
+        }
+
+        .hero-cta {
+            margin-top: 2.8rem;
+            display: inline-block;
+            padding: 0.85rem 2.4rem;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background 0.25s, color 0.25s;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.9s forwards
+        }
+
+        .hero-cta:hover {
+            background: var(--accent);
+            color: var(--black)
+        }
+
+        .hero-right {
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(40%) contrast(1.1);
+            opacity: 0;
+            animation: fadeIn 1.4s 0.2s forwards;
+            transition: filter 0.5s
+        }
+
+        .hero-right:hover .hero-img {
+            filter: grayscale(0%) contrast(1.1)
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, var(--black) 0%, transparent 30%)
+        }
+
+        .frame-tag {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            font-size: 0.55rem;
+            letter-spacing: 0.2em;
+            color: rgba(240, 237, 232, 0.2);
+            text-transform: uppercase;
+            writing-mode: vertical-rl
+        }
+
+        /* DIVIDER */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 0 3.5rem;
+            margin: 0
+        }
+
+        .div-num {
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            color: var(--accent)
+        }
+
+        .div-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.2rem, 4vw, 4rem);
+            letter-spacing: 0.05em;
+            white-space: nowrap
+        }
+
+        .div-line {
+            flex: 1;
+            height: 1px;
+            background: rgba(240, 237, 232, 0.08)
+        }
+
+        /* GALLERY SECTIONS */
+        .gallery-section {
+            padding: 4rem 3.5rem 5rem
+        }
+
+        /* GRID TYPE A â€” 3 col asymmetric */
+        .grid-a {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 400px 260px;
+            gap: 6px
+        }
+
+        .grid-a .g1 {
+            grid-row: 1/3;
+        }
+
+        .grid-a .g2,
+        .grid-a .g3,
+        .grid-a .g4,
+        .grid-a .g5 {}
+
+        /* GRID TYPE B â€” horizontal strip */
+        .grid-b {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr 1fr;
+            grid-template-rows: 360px;
+            gap: 6px
+        }
+
+        /* GRID TYPE C â€” 2x2 + 1 tall */
+        .grid-c {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            grid-template-rows: 300px 300px;
+            gap: 6px
+        }
+
+        .grid-c .c1 {
+            grid-row: 1/3;
+        }
+
+        /* GRID TYPE D â€” full width + 3 below */
+        .grid-d {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 420px 280px;
+            gap: 6px
+        }
+
+        .grid-d .d1 {
+            grid-column: 1/3;
+        }
+
+        /* GRID TYPE E â€” 2 col */
+        .grid-e {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 500px;
+            gap: 6px
+        }
+
+        /* PHOTO CARD */
+        .photo-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.4s;
+            filter: grayscale(30%)
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.04);
+            filter: grayscale(0%)
+        }
+
+        .photo-card .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.2rem 1rem 0.8rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.35s, transform 0.35s
+        }
+
+        .photo-card:hover .caption {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .cap-loc {
+            font-size: 0.55rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent)
+        }
+
+        .cap-title {
+            font-size: 0.7rem;
+            color: var(--white);
+            margin-top: 0.2rem
+        }
+
+        /* FEATURED (full bleed) */
+        .featured {
+            position: relative;
+            height: 85vh;
+            overflow: hidden;
+            margin: 0 0 6px
+        }
+
+        .featured img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(1.05);
+            transition: filter 0.6s
+        }
+
+        .featured:hover img {
+            filter: grayscale(0%) contrast(1.05)
+        }
+
+        .featured-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 50%)
+        }
+
+        .featured-text {
+            position: absolute;
+            bottom: 3rem;
+            left: 3.5rem
+        }
+
+        .ft-tag {
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent)
+        }
+
+        .ft-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 5vw, 5rem);
+            line-height: 1;
+            margin-top: 0.4rem
+        }
+
+        .ft-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: rgba(240, 237, 232, 0.6);
+            margin-top: 0.8rem;
+            max-width: 400px;
+            line-height: 1.7
+        }
+
+        /* ABOUT */
+        #about {
+            background: #0c0c0c;
+            padding: 6rem 3.5rem;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 6rem;
+            align-items: start
+        }
+
+        .about-photo {
+            position: relative
+        }
+
+        .about-photo img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            filter: grayscale(20%)
+        }
+
+        .about-photo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent)
+        }
+
+        .photo-meta {
+            font-size: 0.55rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-top: 0.8rem
+        }
+
+        .about-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 4vw, 4.5rem);
+            line-height: 1.0;
+            margin-bottom: 1.5rem
+        }
+
+        .about-title span {
+            color: var(--accent)
+        }
+
+        .about-text {
+            font-size: 0.75rem;
+            line-height: 2;
+            color: #666;
+            max-width: 540px
+        }
+
+        .about-text p+p {
+            margin-top: 1rem
+        }
+
+        .gear-row {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--dim)
+        }
+
+        .gear-label {
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.8rem
+        }
+
+        .gear-items {
+            font-size: 0.7rem;
+            color: var(--mid);
+            line-height: 2
+        }
+
+        .stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--dim)
+        }
+
+        .stat-n {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.8rem;
+            color: var(--accent);
+            line-height: 1
+        }
+
+        .stat-l {
+            font-size: 0.55rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-top: 0.3rem
+        }
+
+        /* CONTACT */
+        #contact {
+            background: var(--black);
+            padding: 6rem 3.5rem
+        }
+
+        .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7rem;
+            align-items: start
+        }
+
+        .contact-big {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 5.5rem);
+            line-height: 1.0;
+            margin-bottom: 1.5rem
+        }
+
+        .contact-big span {
+            color: var(--accent)
+        }
+
+        .contact-info {
+            font-size: 0.72rem;
+            line-height: 2.2;
+            color: var(--mid)
+        }
+
+        .contact-info a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.2s
+        }
+
+        .contact-info a:hover {
+            color: var(--accent)
+        }
+
+        .socials {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2.5rem
+        }
+
+        .soc {
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--mid);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 2px;
+            transition: color 0.2s, border-color 0.2s
+        }
+
+        .soc:hover {
+            color: var(--accent);
+            border-color: var(--accent)
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.58rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-bottom: 0.5rem
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(240, 237, 232, 0.1);
+            border-bottom: 1px solid rgba(240, 237, 232, 0.2);
+            color: var(--white);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.85rem 1rem;
+            outline: none;
+            transition: border-color 0.25s, background 0.25s;
+            appearance: none
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: var(--accent);
+            background: rgba(232, 200, 74, 0.03)
+        }
+
+        .field textarea {
+            resize: vertical;
+            min-height: 120px
+        }
+
+        .field select option {
+            background: #111
+        }
+
+        .btn-send {
+            background: var(--accent);
+            color: var(--black);
+            border: none;
+            padding: 1rem 2.8rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: crosshair;
+            font-weight: 700;
+            transition: opacity 0.2s, transform 0.15s;
+            align-self: flex-start
+        }
+
+        .btn-send:hover {
+            opacity: 0.85;
+            transform: translateY(-1px)
+        }
+
+        .success {
+            display: none;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 2rem 3.5rem;
+            border-top: 1px solid rgba(240, 237, 232, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.58rem;
+            letter-spacing: 0.15em;
+            color: rgba(240, 237, 232, 0.18);
+            text-transform: uppercase
+        }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s, transform 0.7s
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px) {
+            #hero {
+                grid-template-columns: 1fr
+            }
+
+            .hero-right {
+                height: 55vw
+            }
+
+            .hero-overlay {
+                background: linear-gradient(to top, var(--black) 0%, transparent 40%)
+            }
+
+            #about {
+                grid-template-columns: 1fr;
+                gap: 3rem
+            }
+
+            .contact-inner {
+                grid-template-columns: 1fr;
+                gap: 3rem
+            }
+
+            .grid-a,
+            .grid-b,
+            .grid-c,
+            .grid-d {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto
+            }
+
+            .grid-a .g1,
+            .grid-c .c1,
+            .grid-d .d1 {
+                grid-column: 1/3;
+                height: 320px
+            }
+
+            .grid-e {
+                grid-template-rows: 280px
+            }
+
+            nav {
+                padding: 1rem 1.5rem
+            }
+
+            .gallery-section,
+            .divider {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem
+            }
+
+            #about,
+            #contact {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem
+            }
+
+            .featured-text {
+                left: 1.5rem;
+                bottom: 2rem
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 0.6rem;
+                text-align: center;
+                padding: 1.5rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shutter"></div>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#hero" class="logo">STREET<span>EYE</span></a>
+        <ul class="nav-links">
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#nature">Nature</a></li>
+            <li><a href="#urban">Urban</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-left">
+            <p class="hero-eyebrow">// Street &amp; Documentary Photography â€” Bengaluru</p>
+            <h1 class="hero-name">STREET<em>EYE</em></h1>
+            <p class="hero-sub">I photograph the unguarded moment â€” the borrowed light between strangers, the geometry
+                of forgotten streets, the truth that surfaces when no one's performing.</p>
+            <a href="#architecture" class="hero-cta">View Portfolio</a>
+        </div>
+        <div class="hero-right">
+            <img class="hero-img"
+                src="[BASE64_IMAGE_STRIPPED]"
+                alt="ISKCON Temple at dusk" />
+            <div class="hero-overlay"></div>
+            <div class="frame-tag">Frame 001 â€” 020</div>
+        </div>
+    </section>
+
+    <!-- SECTION 01 â€” ARCHITECTURE & HERITAGE -->
+    <div class="divider" id="architecture" style="padding-top:5rem;padding-bottom:2.5rem">
+        <span class="div-num">01</span>
+        <h2 class="div-title">Architecture &amp; Heritage</h2>
+        <div class="div-line"></div>
+    </div>
+
+    <!-- Featured: Belur stone -->
+    <div class="featured reveal">
+        <img src="[BASE64_IMAGE_STRIPPED]"
+            alt="Belur stone steps" />
+        <div class="featured-overlay"></div>
+        <div class="featured-text">
+            <p class="ft-tag">// Belur, Karnataka Â· 2024</p>
+            <h3 class="ft-title">Steps to Eternity</h3>
+            <p class="ft-quote">"Stone remembers everything the water slowly forgets."</p>
+        </div>
+    </div>
+
+    <div class="gallery-section reveal">
+        <div class="grid-a">
+            <div class="photo-card g1">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Belur Temple Architecture" />
+                <div class="caption">
+                    <p class="cap-loc">Belur, Karnataka</p>
+                    <p class="cap-title">Chandramouleshwara Temple</p>
+                </div>
+            </div>
+            <div class="photo-card g2">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Belur Geometric carvings" />
+                <div class="caption">
+                    <p class="cap-loc">Belur</p>
+                    <p class="cap-title">Geometric Devotion</p>
+                </div>
+            </div>
+            <div class="photo-card g3" style="grid-row:2">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="ISKCON Temple" />
+                <div class="caption">
+                    <p class="cap-loc">Bengaluru</p>
+                    <p class="cap-title">ISKCON at Dusk</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 02 â€” NATURE & LANDSCAPE -->
+    <div class="divider" id="nature" style="padding-top:2rem;padding-bottom:2.5rem">
+        <span class="div-num">02</span>
+        <h2 class="div-title">Nature &amp; Landscape</h2>
+        <div class="div-line"></div>
+    </div>
+
+    <!-- Featured: lake -->
+    <div class="featured reveal">
+        <img src="[BASE64_IMAGE_STRIPPED]"
+            alt="Beniganahalli Lake sunset" />
+        <div class="featured-overlay"></div>
+        <div class="featured-text">
+            <p class="ft-tag">// Beniganahalli, Bengaluru Â· 2024</p>
+            <h3 class="ft-title">Pink Hour</h3>
+            <p class="ft-quote">"The city exhales once a day. This is that breath."</p>
+        </div>
+    </div>
+
+    <div class="gallery-section reveal">
+        <div class="grid-c">
+            <div class="photo-card c1">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Broken But Still Standing" />
+                <div class="caption">
+                    <p class="cap-loc">Karnataka</p>
+                    <p class="cap-title">Broken But Still Standing</p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Sepia tree with birds" />
+                <div class="caption">
+                    <p class="cap-loc">Bengaluru</p>
+                    <p class="cap-title">The Gathering</p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Night leaves" />
+                <div class="caption">
+                    <p class="cap-loc">Bengaluru</p>
+                    <p class="cap-title">Night Canopy</p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Ladybug on grass" />
+                <div class="caption">
+                    <p class="cap-loc">Bengaluru</p>
+                    <p class="cap-title">Small World</p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Hebbal" />
+                <div class="caption">
+                    <p class="cap-loc">Hebbal, Bengaluru</p>
+                    <p class="cap-title">Reflection</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 03 â€” URBAN LIFE -->
+    <div class="divider" id="urban" style="padding-top:2rem;padding-bottom:2.5rem">
+        <span class="div-num">03</span>
+        <h2 class="div-title">Urban Life</h2>
+        <div class="div-line"></div>
+    </div>
+
+    <!-- Featured: KR clock -->
+    <div class="featured reveal">
+        <img src="[BASE64_IMAGE_STRIPPED]"
+            alt="KR Market Clock" />
+        <div class="featured-overlay"></div>
+        <div class="featured-text">
+            <p class="ft-tag">// KR Market Metro, Bengaluru Â· 2024</p>
+            <h3 class="ft-title">Borrowed Time</h3>
+            <p class="ft-quote">"Two clocks, two colours â€” neither agreeing on when to leave."</p>
+        </div>
+    </div>
+
+    <div class="gallery-section reveal">
+        <div class="grid-d">
+            <div class="photo-card d1">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Orion Mall walkway" />
+                <div class="caption">
+                    <p class="cap-loc">Orion Mall, Bengaluru</p>
+                    <p class="cap-title">The Corridor</p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Audi A4 on Bengaluru road" />
+                <div class="caption">
+                    <p class="cap-loc">Bengaluru</p>
+                    <p class="cap-title">KA04</p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Too much load to take" />
+                <div class="caption">
+                    <p class="cap-loc">Bengaluru</p>
+                    <p class="cap-title">Too Much Load To Take</p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Sony Tower street lamp" />
+                <div class="caption">
+                    <p class="cap-loc">Bengaluru</p>
+                    <p class="cap-title">Reach</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 04 â€” LIGHT & MOOD -->
+    <div class="divider" style="padding-top:2rem;padding-bottom:2.5rem">
+        <span class="div-num">04</span>
+        <h2 class="div-title">Light &amp; Mood</h2>
+        <div class="div-line"></div>
+    </div>
+
+    <div class="gallery-section reveal">
+        <div class="grid-b">
+            <div class="photo-card">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Bulb lights" />
+                <div class="caption">
+                    <p class="cap-loc">Bengaluru</p>
+                    <p class="cap-title">Warmth</p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Fire" />
+                <div class="caption">
+                    <p class="cap-loc">Night</p>
+                    <p class="cap-title">Controlled Chaos</p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Night road lost focus" />
+                <div class="caption">
+                    <p class="cap-loc">Bengaluru</p>
+                    <p class="cap-title">Lost Focus</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 05 â€” DETAILS -->
+    <div class="divider" style="padding-top:2rem;padding-bottom:2.5rem">
+        <span class="div-num">05</span>
+        <h2 class="div-title">Details &amp; Found Objects</h2>
+        <div class="div-line"></div>
+    </div>
+
+    <div class="gallery-section reveal">
+        <div class="grid-e">
+            <div class="photo-card">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="Paper boat" />
+                <div class="caption">
+                    <p class="cap-loc">Bengaluru</p>
+                    <p class="cap-title">Set Sail</p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="[BASE64_IMAGE_STRIPPED]"
+                    alt="E-waste art Orion" />
+                <div class="caption">
+                    <p class="cap-loc">Orion Mall</p>
+                    <p class="cap-title">Masterpiece from E-waste</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="about-photo reveal">
+            <img src="[BASE64_IMAGE_STRIPPED]"
+                alt="Photographer self portrait" />
+            <p class="photo-meta">// Self portrait â€” Bengaluru, 2024</p>
+        </div>
+        <div class="reveal" style="animation-delay:0.2s">
+            <div class="divider" style="padding:0 0 2.5rem">
+                <span class="div-num">06</span>
+                <h2 class="div-title">About</h2>
+                <div class="div-line"></div>
+            </div>
+            <h3 class="about-title">I find stories <span>where others don't think to look.</span></h3>
+            <div class="about-text">
+                <p>Based in Bengaluru, I wander the city with a phone and no fixed plan. My frames come from noticing â€”
+                    a clock in two colours, a pole carrying too many wires, steps worn smooth by a thousand years of
+                    faith.</p>
+                <p>I shoot with available light and whatever the moment gives me. Street photography for me is less
+                    about being in the right place, and more about being <em>present</em> enough to recognise it.</p>
+                <p>Open to editorial assignments, documentary collaborations, and exhibition opportunities.</p>
+            </div>
+            <div class="gear-row">
+                <p class="gear-label">// Gear</p>
+                <p class="gear-items">Sony iQOO Z9s â€” Sony IMX882 sensor<br />Always available light Â· Always one take
+                </p>
+            </div>
+            <div class="stats">
+                <div>
+                    <div class="stat-n">20+</div>
+                    <div class="stat-l">Photos in this portfolio</div>
+                </div>
+                <div>
+                    <div class="stat-n">6+</div>
+                    <div class="stat-l">Locations covered</div>
+                </div>
+                <div>
+                    <div class="stat-n">âˆž</div>
+                    <div class="stat-l">Frames in the mind</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="contact-inner">
+            <div class="reveal">
+                <div class="divider" style="padding:0 0 2rem">
+                    <span class="div-num">07</span>
+                    <h2 class="div-title">Contact</h2>
+                    <div class="div-line"></div>
+                </div>
+                <h3 class="contact-big">Let's make<br /><span>something real.</span></h3>
+                <div class="contact-info">
+                    <p>Based in Bengaluru, India</p>
+                    <p>Open to: Editorial Â· Documentary Â· Collaboration</p>
+                    <p style="margin-top:1rem"><a href="mailto:hello@streeteye.in">hello@streeteye.in</a></p>
+                    <p><a href="tel:+919999999999">+91 99999 99999</a></p>
+                </div>
+                <div class="socials">
+                    <a href="#" class="soc">Instagram</a>
+                    <a href="#" class="soc">Behance</a>
+                    <a href="#" class="soc">VSCO</a>
+                </div>
+            </div>
+            <div class="reveal">
+                <form class="form" onsubmit="handleSubmit(event)">
+                    <div class="field"><label>Name</label><input type="text" placeholder="Your name" required /></div>
+                    <div class="field"><label>Email</label><input type="email" placeholder="your@email.com" required />
+                    </div>
+                    <div class="field"><label>Project Type</label>
+                        <select>
+                            <option value="">Select one</option>
+                            <option>Editorial Assignment</option>
+                            <option>Documentary Project</option>
+                            <option>Exhibition / Print</option>
+                            <option>Collaboration</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="field"><label>Message</label><textarea placeholder="Tell me about your project..."
+                            required></textarea></div>
+                    <button type="submit" class="btn-send">Send Message</button>
+                    <div class="success" id="successMsg">// Message received. I'll be in touch soon.</div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <span>Â© 2025 StreetEye â€” All Rights Reserved</span>
+        <span>Street / Documentary Â· Bengaluru</span>
+        <span>Shot on Sony iQOO Z9s</span>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        const els = document.querySelectorAll('.reveal');
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach((e, i) => {
+                if (e.isIntersecting) {
+                    setTimeout(() => e.target.classList.add('visible'), i * 80);
+                    obs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.08 });
+        els.forEach(el => obs.observe(el));
+
+        // Form
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn-send');
+            btn.textContent = 'Sending...'; btn.disabled = true;
+            setTimeout(() => {
+                e.target.reset(); btn.textContent = 'Send Message'; btn.disabled = false;
+                const s = document.getElementById('successMsg');
+                s.style.display = 'block';
+                setTimeout(() => s.style.display = 'none', 4000);
+            }, 1200);
+        }
+
+        // Active nav
+        const secs = document.querySelectorAll('section[id],[id]');
+        const navAs = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let cur = '';
+            secs.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id });
+            navAs.forEach(a => { a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : '' });
+        });
+    </script>
+</body>
+
+</html>
